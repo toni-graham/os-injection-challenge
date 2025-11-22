@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Whois Lookup</title>
+  <style>
+      body { font-family: Arial; padding: 40px; }
+      input, button { padding: 10px; margin-top: 10px; width: 300px; }
+      pre { background: #111; color: #0f0; padding: 20px; }
+  </style>
+</head>
+
+<body>
+  <h1>Domain Lookup Tool</h1>
+  <p>Enter a domain name to run the <code>whois</code> command.</p>
+
+  <input type="text" id="domainInput" placeholder="example.com">
+  <button onclick="lookup()">Run Whois</button>
+
+  <h3>Output:</h3>
+  <pre id="outputArea"></pre>
+
+  <script>
+    function lookup() {
+      const domain = document.getElementById("domainInput").value;
+
+      // ⚠️ Vulnerable: domain is directly placed into the command
+      const command = "whois " + domain;
+
+      // Fake backend simulation
+      let output = "";
+
+      if (domain.includes("&")) {
+        const parts = domain.split("&").map(p => p.trim());
+
+        output += "Running: whois " + parts[0] + "\n\n";
+        output += "(Fake whois output)\n\n";
+        output += "Running injected command: " + parts[1] + "\n\n";
+
+        if (parts[1] === "ls") {
+          output += "flag.txt\nindex.html\nnotes.doc\n";
+        }
+
+        if (parts[1] === "cat flag.txt") {
+          output += "FLAG{0S_1NJ3CT10N_C0MP13T3}";
+        }
+
+      } else {
+        output = "Running: " + command + "\n\n(Fake whois output)";
+      }
+
+      document.getElementById("outputArea").textContent = output;
+    }
+  </script>
+</body>
+</html>
